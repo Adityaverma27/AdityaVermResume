@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditya Verma — Analytics Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --deep: #1A2E42;
+    --teal: #0E7C7B;
+    --gold: #C9A84C;
+    --gold-light: #E2C47A;
+    --cream: #F8F4EE;
+    --warm-white: #FDFAF5;
+    --muted: #8A9BB0;
+    --text: #2C3E50;
+    --light-border: #DDD5C8;
+  }
+
+  @page { margin: 0; size: A4; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .resume {
+    width: 860px;
+    background: var(--warm-white);
+    box-shadow: 0 20px 80px rgba(13,27,42,0.18), 0 4px 20px rgba(13,27,42,0.08);
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    grid-template-rows: auto 1fr;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── HEADER ── */
+  .header {
+    grid-column: 1 / -1;
+    background: var(--navy);
+    padding: 48px 52px 40px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 200px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(14,124,123,0.15) 0%, transparent 70%);
+  }
+
+  .header-left { position: relative; z-index: 1; }
+
+  .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 54px;
+    font-weight: 600;
+    color: var(--cream);
+    line-height: 1.0;
+    letter-spacing: -1px;
+  }
+
+  .name span {
+    color: var(--gold);
+  }
+
+  .title-tag {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .title-tag::before {
+    content: '';
+    width: 32px; height: 2px;
+    background: var(--gold);
+  }
+
+  .title-text {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+
+  .header-right {
+    position: relative; z-index: 1;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .contact-item {
+    font-size: 12.5px;
+    color: var(--muted);
+    letter-spacing: 0.3px;
+  }
+  .contact-item strong { color: var(--cream); font-weight: 500; }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--deep);
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .sidebar-section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+  }
+
+  /* Skills */
+  .skill-group { margin-bottom: 18px; }
+  .skill-group:last-child { margin-bottom: 0; }
+
+  .skill-category {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .skill-tag {
+    font-size: 11.5px;
+    color: var(--cream);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 4px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.2px;
+    transition: all 0.2s;
+  }
+  .skill-tag:hover {
+    background: rgba(201,168,76,0.15);
+    border-color: rgba(201,168,76,0.4);
+  }
+
+  .skill-tag.featured {
+    background: rgba(14,124,123,0.2);
+    border-color: rgba(14,124,123,0.4);
+    color: #7ECFCE;
+  }
+
+  /* Education */
+  .edu-item { margin-bottom: 20px; }
+  .edu-item:last-child { margin-bottom: 0; }
+  .edu-degree {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cream);
+    line-height: 1.3;
+    margin-bottom: 3px;
+  }
+  .edu-school {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .edu-year {
+    font-size: 10.5px;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+  }
+
+  /* Certs */
+  .cert-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .cert-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+  .cert-name { font-size: 12.5px; color: var(--cream); line-height: 1.4; }
+  .cert-issuer { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  /* Domain badges */
+  .domain-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .domain-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: rgba(248,244,238,0.75);
+  }
+  .domain-item::before {
+    content: '';
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    padding: 40px 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    background: var(--warm-white);
+  }
+
+  .section-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--light-border);
+    position: relative;
+  }
+  .section-label::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0;
+    width: 40px; height: 2px;
+    background: var(--gold);
+  }
+
+  /* Summary */
+  .summary-text {
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: #4A5568;
+    font-weight: 300;
+    border-left: 3px solid var(--gold);
+    padding-left: 18px;
+  }
+
+  /* Experience */
+  .exp-item {
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px dashed var(--light-border);
+    animation: fadeUp 0.6s ease both;
+  }
+  .exp-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+  .exp-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    gap: 12px;
+  }
+
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  .exp-period {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--teal);
+    background: rgba(14,124,123,0.08);
+    padding: 3px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+
+  .exp-company {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 12px;
+    letter-spacing: 0.3px;
+  }
+  .exp-company span {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .exp-bullets li {
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #4A5568;
+    padding-left: 18px;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-size: 10px;
+    top: 3px;
+  }
+
+  /* Stats strip */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--light-border);
+    border: 1px solid var(--light-border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: -8px;
+  }
+  .stat-box {
+    background: var(--warm-white);
+    padding: 16px 18px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--gold); }
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  @media print {
+    body { padding: 0; background: white; }
+    .resume { box-shadow: none; width: 100%; }
+    .skill-tag:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); }
+  }
+</style>
+</head>
+<body>
+
+<div class="resume">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="name">Aditya <span>Verma</span></div>
+      <div class="title-tag">
+        <span class="title-text">Analytics Manager</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="contact-item"><strong>Location</strong> &nbsp;Bengaluru, India</div>
+      <div class="contact-item"><strong>Experience</strong> &nbsp;6+ Years</div>
+      <div class="contact-item"><strong>Domain</strong> &nbsp;Healthcare · BI · Cloud</div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- Stats -->
+    <div>
+      <div class="sidebar-section-title">At a Glance</div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">Years of Experience</span>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--gold);">6+</span>
+        </div>
+        <div style="height:1px;background:rgba(255,255,255,0.06);"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">BI Tools Mastered</span>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--gold);">4</span>
+        </div>
+        <div style="height:1px;background:rgba(255,255,255,0.06);"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">Companies</span>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--gold);">4</span>
+        </div>
+        <div style="height:1px;background:rgba(255,255,255,0.06);"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">Degrees Held</span>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--gold);">2</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div>
+      <div class="sidebar-section-title">Skills</div>
+
+      <div class="skill-group">
+        <div class="skill-category">Visualization</div>
+        <div class="skill-tags">
+          <span class="skill-tag featured">Power BI</span>
+          <span class="skill-tag featured">Qlik Sense</span>
+          <span class="skill-tag">QlikView</span>
+          <span class="skill-tag">Tableau</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-category">Data Modelling &amp; Cloud</div>
+        <div class="skill-tags">
+          <span class="skill-tag featured">Azure Databricks</span>
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Qlik Sense</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-category">Programming</div>
+        <div class="skill-tags">
+          <span class="skill-tag featured">SQL</span>
+          <span class="skill-tag">Python</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-category">Soft Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Stakeholder Mgmt</span>
+          <span class="skill-tag">Team Leadership</span>
+          <span class="skill-tag">Agile / DevOps</span>
+          <span class="skill-tag">Time Management</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Domain Expertise -->
+    <div>
+      <div class="sidebar-section-title">Domain Expertise</div>
+      <div class="domain-list">
+        <div class="domain-item">Opportunity → Quote Creation</div>
+        <div class="domain-item">Quote → Contract Creation</div>
+        <div class="domain-item">Contract → Invoicing</div>
+        <div class="domain-item">Commercial Excellence KPIs</div>
+        <div class="domain-item">Healthcare Analytics</div>
+        <div class="domain-item">Revenue Forecasting</div>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div>
+      <div class="sidebar-section-title">Education</div>
+
+      <div class="edu-item">
+        <div class="edu-degree">M.Tech — Data Science &amp; Engineering</div>
+        <div class="edu-school">BITS Pilani, India</div>
+        <div class="edu-year">2020 – 2022</div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-degree">B.Tech — Mechanical Engineering</div>
+        <div class="edu-school">Manav Rachna International University</div>
+        <div class="edu-year">2013 – 2017</div>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div>
+      <div class="sidebar-section-title">Certifications &amp; Badges</div>
+
+      <div class="cert-item">
+        <div class="cert-dot"></div>
+        <div>
+          <div class="cert-name">Qlik Data Architect</div>
+          <div class="cert-issuer">Qlik · 2019</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-dot" style="background:var(--gold);"></div>
+        <div>
+          <div class="cert-name">Tableau Business Analyst</div>
+          <div class="cert-issuer">Tableau</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-dot" style="background:var(--gold);"></div>
+        <div>
+          <div class="cert-name">Tableau Consumer</div>
+          <div class="cert-issuer">Tableau</div>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- Summary -->
+    <section>
+      <div class="section-label">Profile</div>
+      <p class="summary-text">
+        Highly motivated analytics professional with 6+ years of experience in Business Intelligence, Power BI, Azure Databricks, and healthcare analytics. Passionate about leveraging data to drive business performance and customer experience, with a strong track record in enterprise dashboard development, stakeholder management, and delivering AI-ready analytics solutions at scale.
+      </p>
+    </section>
+
+    <!-- Experience -->
+    <section>
+      <div class="section-label">Career Experience</div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-role">Data Scientist</div>
+          <div class="exp-period">May 2022 – Present</div>
+        </div>
+        <div class="exp-company"><span>Philips India Limited</span> &nbsp;·&nbsp; Bengaluru</div>
+        <ul class="exp-bullets">
+          <li>Product Owner driving commercial excellence KPIs by engaging directly with stakeholders and sales teams across the healthcare vertical.</li>
+          <li>Deep domain expertise across the full commercial cycle — opportunity to quote, quote to contract, and contract to invoicing.</li>
+          <li>Developed and maintained Power BI and Qlik Sense dashboards with complex SQL queries and Azure Databricks workflows.</li>
+          <li>Partnered with developers and business stakeholders to build scalable, enterprise-grade analytics models.</li>
+          <li>Owned dashboards for issue tracking, workforce utilization, revenue forecasting, and service KPIs.</li>
+          <li>Executed sprint planning and Agile delivery using Azure DevOps.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-role">Deputy Manager — Research &amp; Analytics</div>
+          <div class="exp-period">Oct 2021 – May 2022</div>
+        </div>
+        <div class="exp-company"><span>WNS Global Services Pvt Ltd</span> &nbsp;·&nbsp; Gurgaon</div>
+        <ul class="exp-bullets">
+          <li>Automated manual Excel-based reporting into interactive Qlik Sense dashboards, significantly boosting productivity.</li>
+          <li>Collaborated closely with stakeholders to translate business requirements into analytics-driven reporting solutions.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-role">Consultant — Business Intelligence</div>
+          <div class="exp-period">Nov 2019 – Oct 2021</div>
+        </div>
+        <div class="exp-company"><span>Fractal Analytics Pvt. Ltd</span> &nbsp;·&nbsp; Gurgaon</div>
+        <ul class="exp-bullets">
+          <li>Led end-to-end delivery of D2B Sales &amp; Order Intakes, Digital Marketing, and Supply Chain dashboards.</li>
+          <li>Managed stakeholder priorities and full project lifecycle for high-complexity, high-volume data environments.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-role">Consultant</div>
+          <div class="exp-period">Jun 2018 – Oct 2019</div>
+        </div>
+        <div class="exp-company"><span>Team Computers Private Ltd</span> &nbsp;·&nbsp; Gurgaon</div>
+        <ul class="exp-bullets">
+          <li>Delivered analytical BI dashboards for automobile and electronics manufacturing clients.</li>
+          <li>Collaborated with cross-functional teams and implemented best practices to optimize operational efficiency.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+</body>
+</html>
